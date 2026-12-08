@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "(?i)\.(?:sql|md|zip|bak|log|env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:uploads/.*|index\.php)$ - [L]
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>

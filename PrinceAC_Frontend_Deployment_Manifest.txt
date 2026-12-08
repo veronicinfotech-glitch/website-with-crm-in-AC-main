@@ -1,0 +1,130 @@
+==============================================================================
+PRINCE AC — FRONTEND PRODUCTION RELEASE DEPLOYMENT MANIFEST
+==============================================================================
+Build Timestamp:       2026-10-22 22:06:02 UTC
+Application Name:      Prince AC & Services Website & Admin CRM
+Application Version:   1.0.0-prod (Vite 8.1.5 + React 19.2.7)
+Build Command Used:    npm run build (vite build)
+Production Website:    https://princeac.in
+Production API Base:   https://princeac.in/api
+Target Host Directory: public_html (MilesWeb Hosting)
+Target Control Panel:  MilesWeb mPanel / cPanel File Manager
+
+------------------------------------------------------------------------------
+RELEASE ARCHIVE INTEGRITY
+------------------------------------------------------------------------------
+Archive Filename:      PrinceAC_Frontend_Production_Release.zip
+Archive Size:          96,687,010 bytes (92.21 MB)
+Archive SHA-256:       2f12fc7f7905cf2cb40b70272919732a3af4c5c7119cd18d560b9c0b4cad1290
+Total Archived Files:  83
+Archive Root Layout:   FLAT (index.html and .htaccess located directly at root)
+Archive Test Status:   PASSED (CRC32 checked without errors)
+
+------------------------------------------------------------------------------
+VALIDATION RESULTS
+------------------------------------------------------------------------------
+- Linter (oxlint):                     PASSED (0 errors, 130 pre-existing unused warnings)
+- Unit Tests (Node test runner):        PASSED (8/8 tests passed, 0 failed)
+- Vite Production Build:               PASSED (0 compile errors, hashed bundles generated)
+- URL Normalization Verification:       PASSED (/uploads/ and /api/uploads/ normalized safely)
+- Fallback Isolation Check:            PASSED (Unknown products never leak VRF or other images)
+- Hardcoded Localhost Removal:         PASSED (Zero development localhost URLs in bundle)
+- Secret Leakage Check:                PASSED (Zero .env or private credentials in release)
+
+------------------------------------------------------------------------------
+ARCHIVE CONTENTS (83 Files)
+------------------------------------------------------------------------------
+.htaccess                                                           369 bytes
+aenimestions/1.jpeg                                           1,825,889 bytes
+aenimestions/2.jpeg                                           2,553,754 bytes
+aenimestions/3.jpeg                                           2,303,566 bytes
+aenimestions/4.jpeg                                           3,311,326 bytes
+aenimestions/5.jpeg                                           3,116,459 bytes
+assets/1 Way CAC-BlmCp8A5.pdf                                10,723,825 bytes
+assets/BSL Split RAC_Brochure_SS-v0rcwir1.pdf                 9,566,750 bytes
+assets/BSL Tower ac commercial-g-series-ac-Beu-MqTd.pdf         668,324 bytes
+assets/BSL inverter-cassette-DA__E0SH.pdf                    18,645,657 bytes
+assets/BSL screw-chiller-iD4F_ohz.pdf                         2,656,402 bytes
+assets/Blue Star 4-Way Inverter Cassette AC-6Cl3QiS_.png        674,916 bytes
+assets/Blue Star Air Cooled Ducted Split AC-CRMu9dxy.jpg      2,529,758 bytes
+assets/Blue Star G Series Commercial Split AC-CCuTyXnZ.jpg    2,687,156 bytes
+assets/Blue Star High-Efficiency Air Cooled Screw Chiller-BMg7NN5s.avif  2,537,841 bytes
+assets/Blue Star Next-Gen Inverter Split AC-CziCrKuB.jpg      1,800,014 bytes
+assets/Blue Star One Way Cassette AC-CWeoK3KW.png             2,157,850 bytes
+assets/Blue Star VRF V Plus Commercial System-DRXnMk2Y.jpg    2,430,939 bytes
+assets/Blue Star VRF V S Side Discharge VRF System-Cb08SSFv.jpeg  2,634,908 bytes
+assets/Packaged _ Ducted Catalogue-DtuALVnD.pdf               7,142,405 bytes
+assets/VRF V Plus Catalogue-BN_R64lg.pdf                      9,288,149 bytes
+assets/bg-DcNygbm2.png                                        1,784,937 bytes
+assets/blue_star-CeEupbXk.png                                   613,657 bytes
+assets/clint_hero-DF3s_wqH.jpg                                   32,610 bytes
+assets/heroAC-BQQkRpck.png                                    1,962,106 bytes
+assets/index-BLe5cftk.js                                        958,652 bytes
+assets/index-BOYduAxH.css                                       247,418 bytes
+assets/vrf-v-s-DyQpczfP.pdf                                   1,843,567 bytes
+favicon.svg                                                       9,522 bytes
+icons.svg                                                         5,031 bytes
+images/1.jpeg                                                   194,889 bytes
+images/AC_repering.png                                        2,256,175 bytes
+images/ac-blower.png                                              1,234 bytes
+images/ac-blower.svg                                              1,234 bytes
+images/ac-capacitor.png                                         100,027 bytes
+images/ac-coil.png                                                1,259 bytes
+images/ac-coil.svg                                                1,259 bytes
+images/ac-compressor.png                                        158,231 bytes
+images/ac-contactor.png                                         217,889 bytes
+images/ac-cover.png                                               1,234 bytes
+images/ac-cover.svg                                               1,234 bytes
+images/ac-drain.png                                               1,264 bytes
+images/ac-drain.svg                                               1,264 bytes
+images/ac-electrical-components.png                             220,796 bytes
+images/ac-filter.png                                            272,089 bytes
+images/ac-filter.svg                                              1,224 bytes
+images/ac-main.png                                              166,001 bytes
+images/ac-maintenance.jpg                                         1,269 bytes
+images/ac-maintenance.png                                         1,269 bytes
+images/ac-motor.png                                             303,947 bytes
+images/ac-motor.svg                                               1,229 bytes
+images/ac-pcb-board.png                                         184,878 bytes
+images/ac-pcb.png                                                 1,234 bytes
+images/ac-pcb.svg                                                 1,234 bytes
+images/ac-refrigerant-accessories.png                           284,209 bytes
+images/ac-sensor.png                                             96,508 bytes
+images/commercial-hvac.jpg                                        1,299 bytes
+images/commercial-hvac.png                                        1,299 bytes
+images/floating/capacitor.png                                     1,192 bytes
+images/floating/capacitor.svg                                     1,192 bytes
+images/floating/compressor.png                                    1,197 bytes
+images/floating/compressor.svg                                    1,197 bytes
+images/floating/copper-pipe.png                                   1,202 bytes
+images/floating/copper-pipe.svg                                   1,202 bytes
+images/floating/fan.png                                           1,162 bytes
+images/floating/fan.svg                                           1,162 bytes
+images/floating/filter-small.png                                  1,207 bytes
+images/floating/filter-small.svg                                  1,207 bytes
+images/floating/motor-small.png                                   1,202 bytes
+images/floating/motor-small.svg                                   1,202 bytes
+images/floating/pcb-small.png                                     1,192 bytes
+images/floating/pcb-small.svg                                     1,192 bytes
+images/floating/remote.png                                        1,177 bytes
+images/floating/remote.svg                                        1,177 bytes
+images/floating/sensor.png                                        1,177 bytes
+images/floating/sensor.svg                                        1,177 bytes
+images/heroAC.png                                               166,001 bytes
+images/logo.jpeg                                              1,733,303 bytes
+images/logo.png                                                   4,607 bytes
+images/modern_ac_hero.png                                       303,220 bytes
+images/residential-ac.jpg                                         1,259 bytes
+images/residential-ac.png                                         1,259 bytes
+index.html                                                          815 bytes
+
+------------------------------------------------------------------------------
+MANUAL DEPLOYMENT STEPS SUMMARY (MilesWeb mPanel File Manager)
+------------------------------------------------------------------------------
+1. Backup current public_html (compress or download existing files).
+2. Upload PrinceAC_Frontend_Production_Release.zip directly into public_html.
+3. Extract the ZIP inside public_html (confirm index.html is directly in public_html).
+4. Verify .htaccess is present in public_html to ensure SPA routing & /uploads/ rewriting.
+5. Delete PrinceAC_Frontend_Production_Release.zip from public_html after extraction.
+6. Hard-refresh browser (Ctrl+Shift+R or Cmd+Shift+R) and test https://princeac.in/products.
+==============================================================================

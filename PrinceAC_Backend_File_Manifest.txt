@@ -1,0 +1,135 @@
+================================================================================
+PRINCE AC — PRODUCTION BACKEND FILE MANIFEST
+================================================================================
+Release Archive: PrinceAC_Backend_Production_Release.zip
+Archive Size:    71,170 bytes (69.50 KB)
+Archive SHA-256: 25c62601281ad7a92fd114fec732e91d6d542ddd1fcabb9e42220659241b5be1
+Target Path:     /var/www/eb647439-fd04-40bf-bfbb-07d83021babb/princeac_private
+Generated:       October 2026
+PHP Baseline:    PHP 8.1 / 8.2 Compatible (0 syntax errors, 18/18 tests passed)
+Total Files:     44
+
+================================================================================
+1. FILES INCLUDED IN RELEASE ARCHIVE (Flat Root Layout for princeac_private)
+================================================================================
+
+[ROOT]
+.env.example                                         530 bytes   [INCLUDED] Safe configuration template with non-sensitive placeholders
+.htaccess                                            278 bytes   [INCLUDED] Apache directory security & URL rewrite rules
+README.md                                         16,123 bytes   [INCLUDED] Backend architecture documentation
+index.php                                          4,081 bytes   [MODIFIED] Single entrypoint: static image streaming, path traversal prevention, error sanitization
+
+[CONFIG]
+config/db.php                                      2,676 bytes   [MODIFIED] Database PDO connection; dual-path .env discovery; sanitized error responses
+config/jwt_config.php                                785 bytes   [INCLUDED] JWT algorithm, issuer, and expiry configuration
+
+[CONTROLLERS]
+controllers/AuthController.php                    14,459 bytes   [INCLUDED] Customer signup/login, Google OAuth, admin login, reset token
+controllers/BillingController.php                  7,501 bytes   [MODIFIED] Invoices, GST calculations, payment recording; sanitized error output
+controllers/BookingController.php                  5,014 bytes   [INCLUDED] Express booking form handling and automated lead generation
+controllers/ContactController.php                  2,778 bytes   [INCLUDED] Public inquiry message handling and CRM lead creation
+controllers/DashboardController.php                1,517 bytes   [INCLUDED] Real-time ERP KPI stats and revenue aggregations
+controllers/InventoryController.php                8,518 bytes   [MODIFIED] Stock in/out, low-stock warnings, purchase workflows; sanitized error output
+controllers/LeadController.php                     5,665 bytes   [INCLUDED] CRM pipeline stages, status history, and lead assignment
+controllers/ProductController.php                 14,111 bytes   [MODIFIED] Catalog CRUD, media validation supporting /uploads/ and /api/uploads/
+controllers/ReportsController.php                 15,933 bytes   [MODIFIED] Added AuthMiddleware role verification for admin/office_staff
+controllers/ScheduleController.php                 5,307 bytes   [INCLUDED] Today's technician schedule, calendar views, visit status
+controllers/ServiceController.php                    536 bytes   [INCLUDED] Public service catalog dropdown list
+controllers/StaffController.php                    8,249 bytes   [INCLUDED] Employee management, daily attendance, payroll salary slips
+controllers/TechnicianController.php               8,515 bytes   [MODIFIED] Booking/lead FK existence checks, atomic transaction, sanitized error output
+
+[DATABASE & MIGRATIONS]
+database/generate_admin_seed.php                     726 bytes   [INCLUDED] CLI utility for generating fresh admin password hashes
+database/migrations/20261019_add_firebase_profile_fields.sql 267 bytes [INCLUDED] Additive DDL migration for Firebase profile fields
+database/schema.sql                               16,042 bytes   [INCLUDED] Complete InnoDB baseline schema reference
+database/seed_admin.sql                              489 bytes   [INCLUDED] Sample seed template for initial admin identity
+database/seed_products.php                        14,784 bytes   [INCLUDED] Seed script for initial product catalog rows
+
+[MIDDLEWARE]
+middleware/AuthMiddleware.php                      2,619 bytes   [INCLUDED] JWT Bearer token verification and role-based access control (RBAC)
+
+[MODELS]
+models/Admin.php                                   2,938 bytes   [INCLUDED] Admins, office staff, and technician credentials model
+models/Attendance.php                              2,794 bytes   [INCLUDED] Daily staff attendance records and monthly summaries
+models/Booking.php                                 3,148 bytes   [INCLUDED] Customer service booking model with transactional linking
+models/ContactMessage.php                          1,279 bytes   [INCLUDED] Public contact inquiry submissions model
+models/InventoryItem.php                           4,993 bytes   [INCLUDED] Stock inventory items, stock movement logs, valuations
+models/Invoice.php                                16,862 bytes   [INCLUDED] ERP invoice creation, line items, GST amounts, payment logs
+models/Lead.php                                    6,545 bytes   [INCLUDED] CRM sales leads pipeline and chronological status history
+models/Product.php                                 6,801 bytes   [INCLUDED] Product catalog model with JSON specs and features
+models/Purchase.php                                9,895 bytes   [INCLUDED] Stock purchase receipts and supplier invoice tracking
+models/SalarySlip.php                              7,662 bytes   [INCLUDED] Monthly payroll salary calculation and payment records
+models/Service.php                                 1,981 bytes   [INCLUDED] AC repair and installation services catalog
+models/Supplier.php                                1,672 bytes   [INCLUDED] Equipment and spare parts suppliers directory
+models/Technician.php                              4,833 bytes   [INCLUDED] Technician availability, status tracking, admin links
+models/User.php                                    4,408 bytes   [INCLUDED] Customer user accounts, Firebase profile linkage, reset tokens
+models/Visit.php                                   4,660 bytes   [INCLUDED] Technician service visits, calendar queries, schedule conflicts
+
+[ROUTES]
+routes/api.php                                     7,185 bytes   [INCLUDED] Central API routing table for all 42 HTTP endpoints
+
+[UTILS]
+utils/JWTHandler.php                               3,180 bytes   [INCLUDED] Lightweight HS256 JWT encoder/decoder with timing-safe verify
+utils/Response.php                                 1,347 bytes   [INCLUDED] Standardized JSON response formatting helper
+utils/Validator.php                                2,798 bytes   [INCLUDED] Input sanitization and rule validation helper
+
+================================================================================
+2. SUMMARY OF MODIFICATIONS IN THIS RELEASE
+================================================================================
+
+1. index.php
+   - Added dual static upload route recognition (/api/uploads/ and /uploads/).
+   - Added canonical filesystem path validation using realpath() and prefix boundary check.
+   - Added rejection of traversal sequences (..), backslashes (\), and null bytes (\0) with HTTP 400.
+   - Added proper MIME-type mapping for images and PDFs.
+   - Added HTTP 404 JSON response for missing files (preventing accidental SPA HTML fallback).
+   - Sanitized unhandled top-level API exceptions with error_log() and generic HTTP 500 response.
+
+2. controllers/TechnicianController.php
+   - Added explicit pre-validation of booking_id and lead_id before inserting into `visits`.
+   - Guaranteed absent optional IDs remain NULL.
+   - Non-existent IDs return clean HTTP 422 errors instead of crashing with MySQL FK error 1452.
+   - Encapsulated visit creation, technician status update, and booking status update in a PDO transaction with rollback.
+   - Logged raw exception messages server-side and sanitized client error responses.
+
+3. controllers/BillingController.php
+   - Sanitized exception handling across createInvoice, updateInvoice, deleteInvoice, and recordPayment.
+   - Server-side error_log() preserves diagnostics while clients receive safe HTTP 500 messages.
+
+4. controllers/InventoryController.php
+   - Sanitized exception handling in createPurchase to prevent leaking SQL error strings.
+   - Distinguishes database PDOException from domain stock availability validation in stockOut.
+
+5. controllers/ReportsController.php
+   - Added AuthMiddleware::requireRole(['admin', 'office_staff']) across all 5 report endpoints.
+   - Secures customer contact information, financials, staff salaries, and revenue metrics.
+
+6. controllers/ProductController.php
+   - Updated product upload URL regex to allow both /uploads/ and /api/uploads/ paths.
+
+7. config/db.php
+   - Added sequential loading for .env from dirname(__DIR__, 2) and dirname(__DIR__).
+   - Ensures environment variables load regardless of whether .env is in princeac_private or its parent.
+   - Removed raw PDO exception details from connection failure responses; logs details server-side with error_log() and returns generic JSON HTTP 500 response.
+
+================================================================================
+3. INTENTIONALLY EXCLUDED ARTIFACTS
+================================================================================
+
+1. Backend/uploads/ (All files and subdirectories)
+   - REASON: Production images must be preserved. Extracting the archive must NEVER overwrite or delete user media.
+
+2. Backend/config.zip
+   - REASON: Large (~73 MB) local development backup archive; not part of backend runtime.
+
+3. Real .env files (.env, .env.production, .env.local)
+   - REASON: Credential security. Production passwords, secret keys, and DB credentials must remain on the server only.
+
+4. Log files (*.log, password_reset_log.txt, *.bak)
+   - REASON: Ephemeral runtime logs and sensitive transaction traces must not be deployed.
+
+5. Frontend dist/ folder
+   - REASON: Frontend assets belong in public_html/, not in the private backend directory.
+
+6. Local test scripts and fixtures (scratch/, tests/)
+   - REASON: Development-only test runners.

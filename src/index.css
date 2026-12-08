@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* =====================================
+   THEME COLOR PALETTE & GLOBAL RESET
+===================================== */
+
+:root {
+    --bg-pure-white: #FDFEFE;
+    --bg-soft-gray: #E3ECEB;
+    --card-border-light-gray: #CACAC7;
+    --primary-deep-teal: #0F6A67;
+    --hover-dark-teal: #0A5755;
+    --charcoal: #0D2221;
+    --dark-gray: #494843;
+    --pale-blue-gray: #DCE8E7;
+
+    /* Theme color mappings */
+    --primary-blue: #0F6A67;
+    --button-blue: #0A5755;
+    --main-heading: #0D2221;
+    --body-text: #334155;
+    --bg-cool-white: #FDFEFE;
+    --bg-secondary: #E3ECEB;
+    --card-white: #FDFEFE;
+    --cyan-accent: #DCE8E7;
+    --cyan-border: #CACAC7;
+    --nav-height: 90px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: 0.01em;
+}
+
+html {
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+}
+
+body {
+    background-color: var(--bg-cool-white);
+    color: var(--body-text);
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* HIDE SCROLLBAR GLOBALLY FOR ALL BROWSERS */
+html, body, * {
+    -ms-overflow-style: none !important; /* IE and Edge */
+    scrollbar-width: none !important; /* Firefox */
+}
+
+::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* HEADINGS - SIMPLE, MODERN & CAPITAL (UPPERCASE) */
+h1, h2, h3, h4, h5, h6, 
+.heading-font, 
+.product-name,
+.cap-hero-main-title,
+.mosaic-title,
+.bluestar-title,
+.projects-header h2,
+.stats-header h2,
+.stat-title,
+.project-title,
+.hero-title,
+.section-title {
+    color: var(--main-heading);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-weight: 800;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em;
+}
+
+/* SUB TEXT, PARAGRAPHS & FORM CONTENT - CLEAN SANS-SERIF */
+p, span, sub, small, label, input, textarea, select, button, a, li, td, th, .sub-text {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
